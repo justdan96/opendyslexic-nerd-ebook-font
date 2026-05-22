@@ -1,0 +1,87 @@
+#!/usr/bin/fontforge
+# Font merge script - merges missing glyphs from source font into base font
+# Usage: ./merge-fonts.pe base_font source_font output_font
+# 
+# Description:
+#   Opens base_font and source_font, iterates through all glyphs in source_font,
+#   and adds any missing glyphs from source_font into base_font.
+#   The output is saved in the same format as base_font.
+#   Never overwrites existing glyphs in base_font.
+
+# Validate arguments
+if ( $argc < 4 )
+  Error("Usage: merge-fonts.pe base_font source_font output_font")
+endif
+
+# Open base font
+Open($1)
+basefont = $curfont
+
+# Open source font
+Open($2)
+sourcefont = $curfont
+
+# Detect output format from base font extension
+output_ext = $1:e
+output_file = $3
+
+Print("Starting font merge...")
+Print("Base font: " + $1)
+Print("Source font: " + $2)
+Print("Output: " + output_file + " (format: " + output_ext + ")")
+
+# Count glyphs in source
+Open(sourcefont)
+SelectAll()
+glyph_count = 0
+foreach
+  ++glyph_count
+endloop
+
+Print("Total glyphs in source: " + glyph_count)
+
+# Main merge loop
+Open(sourcefont)
+SelectAll()
+glyph_index = 0
+missing_count = 0
+skip_count = 0
+
+foreach
+  ++glyph_index
+  if ( glyph_index % 5000 == 0 )
+    Print("  Processing glyph " + glyph_index + "/" + glyph_count + "...")
+  endif
+  
+  glyph_name = GlyphInfo("Name")
+  
+  # Check if glyph exists in base font
+  Open(basefont)
+  if ( !InFont(glyph_name) )
+    # Glyph missing from base - copy and paste
+    Open(sourcefont)
+    Copy()
+    
+    Open(basefont)
+    # PasteInto should paste without requiring the glyph to exist first
+    PasteInto()
+    ++missing_count
+    
+    Open(sourcefont)
+  else
+    ++skip_count
+    Open(sourcefont)
+  endif
+endloop
+
+Print("Merge complete.")
+Print("  Added: " + missing_count + " missing glyphs")
+Print("  Skipped: " + skip_count + " existing glyphs")
+
+# Generate output from base font
+Open(basefont)
+Print("Generating output: " + output_file)
+Generate(output_file)
+
+Print("Successfully merged fonts to: " + output_file)
+Quit(0)

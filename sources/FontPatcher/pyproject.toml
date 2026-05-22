@@ -1,0 +1,7 @@
+[project]
+name = "font-patcher"
+version = "4.20.3"
+description = "Nerd Fonts Font Patcher: patches a given font with programming and development related glyphs"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = ["fontforge @ git+https://github.com/justdan96/fontforge.git@9962d6e300f0cb6f75d73899ebedfe46bb6e42aa"]
