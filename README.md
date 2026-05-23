@@ -22,7 +22,7 @@ Install the `.ttf` files to your ereader, on Kobo's they should go in the `fonts
 
 ## Building
 
-There is absolutely no need for you to build the fonts yourself, you can just download. If for some reason you do really want to build them yourself see the sections below.
+There is absolutely no need for you to build the fonts yourself, you can just download them. If for some reason you do really want to build the fonts yourself see the sections below.
 
 ### Requirements
 
@@ -37,6 +37,6 @@ There is absolutely no need for you to build the fonts yourself, you can just do
 ./tools/build.sh &> build.log
 ```
 
-# Licensing
+## Licensing
 
 All font files used in the production of these "OpenDyslexic Nerd eBook Fonts" have an open source licence.
