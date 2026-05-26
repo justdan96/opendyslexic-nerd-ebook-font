@@ -29,7 +29,6 @@ There is absolutely no need for you to build the fonts yourself, you can just do
 * [uv](https://docs.astral.sh/uv/)
 * [kobofix](https://github.com/nicoverbruggen/kobo-font-fix) (`cp ./sources/kobofix/kobofix $HOME/bin/kobofix`)
 * [ots](https://github.com/khaledhosny/ots)
-* [poetry](https://python-poetry.org/) (only until https://github.com/fontforge/fontforge/pull/5819 is merged)
 
 ### Steps
 

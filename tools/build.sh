@@ -2,7 +2,7 @@
 
 cd ./sources/FontPatcher/
 for font in ../../sources/2.0.0/*.ttf; do
-    poetry run python ./font-patcher --careful \
+    ./font-patcher --careful \
     --heavy-angle-brackets --fontawesome --fontawesomeext --pomicons --weather \
     --outputdir ../../staging/ "$font"
 done

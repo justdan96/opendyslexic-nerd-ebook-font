@@ -1,3 +1,15 @@
+#!/usr/bin/env -S uv run --script
+
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#     "fontforge",
+# ]
+#
+# [tool.uv.sources]
+# fontforge = { git = "https://github.com/fontforge/fontforge", rev = "b3ae3aed6711ef0a7650f48d193b96305336d478" }
+# ///
+
 # coding=utf8
 # Nerd Fonts Version: 3.4.0
 # Script version is further down
